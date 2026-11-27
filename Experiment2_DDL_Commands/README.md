@@ -298,6 +298,9 @@ AND list_price >=0)
 
 <img width="1222" height="347" alt="image" src="https://github.com/user-attachments/assets/4628af7a-11a3-4b4b-b9ff-a494279f9be4" />
 
+## Screenshot of Module 1 SEB Completion Grades
+
+<img width="1037" height="76" alt="image" src="https://github.com/user-attachments/assets/d1299037-e98d-4759-8947-d73aaa7a7cfb" />
 
 ## RESULT
 Thus, the SQL queries to implement different types of constraints and DDL commands have been executed successfully.
