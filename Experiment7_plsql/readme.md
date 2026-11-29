@@ -56,7 +56,7 @@ END;
 ```
 ## OUTPUT
 
-Greater number is: 80
+<img width="327" height="250" alt="image" src="https://github.com/user-attachments/assets/5a5d5be5-0419-4756-9744-0268ec744240" />
 
 ## 2. Write a PL/SQL program to Calculate Sum of First N Natural Numbers
 
@@ -89,7 +89,7 @@ END;
 ```
 ## OUTPUT
 
-Sum of first 10 natural numbers is: 55
+<img width="333" height="256" alt="image" src="https://github.com/user-attachments/assets/b6bd1f4b-007c-4cd0-9b0e-d9a87ba45dca" />
 
 ## 3. Write a PL/SQL program to generate Fibonacci series
 
@@ -128,8 +128,8 @@ END;
 ```
 ## OUTPUT
 
-Fibonacci sequence:
-0 1 1 2 3 5 8
+<img width="322" height="263" alt="image" src="https://github.com/user-attachments/assets/66c4c909-7c83-436b-aaab-378cc2cc3053" />
+
 
 ## 4. Write a PL/SQL Program to display the number in Reverse Order
 
@@ -163,7 +163,7 @@ END;
 ```
 ## OUTPUT
 
-Reversed number is: 5351
+<img width="330" height="252" alt="image" src="https://github.com/user-attachments/assets/c3af778a-ed34-4756-bb01-b1ebd6d96b43" />
 
 ## 5. Write a PL/SQL program to find the largest of three numbers
 
@@ -198,7 +198,7 @@ END;
 
 ## OUTPUT
 
-Largest number is: 15
+<img width="327" height="247" alt="image" src="https://github.com/user-attachments/assets/3ed0bc2e-b613-4197-9128-6aba346ed8fe" />
 
 ## RESULT
 Thus, the PL/SQL programs using variables, conditionals, and loops were executed successfully.
