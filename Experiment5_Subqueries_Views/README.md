@@ -38,123 +38,281 @@ DROP VIEW view_name;
 
 **Question 1**
 --
--- Paste Question 1 here
+From the following tables, write a SQL query to find those salespeople who earned the maximum commission. Return ord_no, purch_amt, ord_date, and salesman_id.
+
+salesman table
+
+name             type
+---------------  ---------------
+salesman_id      numeric(5)
+name                 varchar(30)
+city                    varchar(15)
+commission       decimal(5,2)
 
 ```sql
--- Paste your SQL code below for Question 1
+SELECT 
+    ord_no, 
+    purch_amt, 
+    ord_date, 
+    salesman_id
+FROM orders
+WHERE salesman_id IN (
+    SELECT salesman_id
+    FROM salesman
+    WHERE commission = (
+        SELECT MAX(commission) 
+        FROM salesman
+    )
+);
 ```
 
 **Output:**
 
-![Output1](output.png)
+<img width="1007" height="527" alt="image" src="https://github.com/user-attachments/assets/e652bb04-2504-4f81-8928-aba9c9546be8" />
 
 **Question 2**
 ---
--- Paste Question 2 here
+Write a query to display all the customers whose ID is the difference between the salesperson ID of Mc Lyon and 2001.
+
+salesman table
+
+name             type
+---------------  ---------------
+salesman_id      numeric(5)
+name                 varchar(30)
+city                    varchar(15)
+commission       decimal(5,2)
 
 ```sql
--- Paste your SQL code below for Question 2
+SELECT * 
+FROM customer 
+WHERE customer_id = (
+    SELECT salesman_id - 2001 
+    FROM salesman 
+    WHERE name = 'Mc Lyon'
+);
 ```
 
 **Output:**
 
-![Output2](output.png)
+<img width="1251" height="372" alt="image" src="https://github.com/user-attachments/assets/718f234a-775a-436d-ac60-da1cd29d26b6" />
 
 **Question 3**
 ---
--- Paste Question 3 here
+From the following tables write a SQL query to find salespeople who had more than one customer. Return salesman_id and name.
+
+salesman table
+
+name                 type
+---------------   ---------------
+salesman_id       numeric(5)
+name                  varchar(30)
+city                     varchar(15)
+commission       decimal(5,2)
+
+customer table
+
+name              type
+-----------       ----------
+customer_id   int
+cust_name     text
+city          text
+grade         int
+salesman_id  int
 
 ```sql
--- Paste your SQL code below for Question 3
+SELECT salesman_id, name
+FROM salesman
+WHERE salesman_id IN (
+    SELECT salesman_id
+    FROM customer
+    GROUP BY salesman_id
+    HAVING COUNT(customer_id) > 1
+);
 ```
 
 **Output:**
 
-![Output3](output.png)
+<img width="577" height="532" alt="image" src="https://github.com/user-attachments/assets/034811c6-2828-4325-a789-7e4131966fb3" />
 
 **Question 4**
 ---
--- Paste Question 4 here
+Write a SQL query that retrieves the names of students and their corresponding grades, where the grade is equal to the maximum grade achieved in each subject.
 
 ```sql
--- Paste your SQL code below for Question 4
+SELECT student_name, grade
+FROM GRADES g1
+WHERE grade = (
+    SELECT MAX(grade)
+    FROM GRADES g2
+    WHERE g2.subject = g1.subject
+);
 ```
 
 **Output:**
 
-![Output4](output.png)
+<img width="730" height="487" alt="image" src="https://github.com/user-attachments/assets/ef3389d7-a2f0-4f1e-abac-8ee6bc4a0cea" />
 
 **Question 5**
 ---
--- Paste Question 5 here
+Write a SQL query to Retrieve the names of customers who have a phone number that is not shared with any other customer.
+
+SAMPLE TABLE: customer
+
+name             type
+---------------  ---------------
+id               INTEGER
+name             TEXT
+city             TEXT
+email            TEXT
+phone            INTEGER
 
 ```sql
--- Paste your SQL code below for Question 5
+SELECT name
+FROM customer
+WHERE phone IN (
+    SELECT phone
+    FROM customer
+    GROUP BY phone
+    HAVING COUNT(phone) = 1
+);
 ```
 
 **Output:**
 
-![Output5](output.png)
+<img width="442" height="517" alt="image" src="https://github.com/user-attachments/assets/8e6294d0-84d0-478a-b5c4-3ccc6ab292e7" />
 
 **Question 6**
 ---
--- Paste Question 6 here
+Write a SQL query to Identify customers whose city is different from the city of the customer with the highest ID
+
+SAMPLE TABLE: customer
+
+name             type
+---------------  ---------------
+id               INTEGER
+name             TEXT
+city             TEXT
+email            TEXT
+phone            INTEGER
 
 ```sql
--- Paste your SQL code below for Question 6
+SELECT *
+FROM customer
+WHERE city <> (
+    SELECT city
+    FROM customer
+    WHERE id = (SELECT MAX(id) FROM customer)
+);
 ```
 
 **Output:**
 
-![Output6](output.png)
+<img width="1253" height="568" alt="image" src="https://github.com/user-attachments/assets/a69d8073-a7ef-41ba-af74-4ee1ae3c5df5" />
 
 **Question 7**
 ---
--- Paste Question 7 here
+From the following tables, write a SQL query to find all the orders generated in New York city. Return ord_no, purch_amt, ord_date, customer_id and salesman_id.
+
+SALESMAN TABLE
+
+name               type
+-----------        ----------
+salesman_id  numeric(5)
+name             varchar(30)
+city                 varchar(15)
+commission   decimal(5,2)
 
 ```sql
--- Paste your SQL code below for Question 7
+SELECT ord_no, purch_amt, ord_date, customer_id, salesman_id
+FROM ORDERS
+WHERE salesman_id IN (
+    SELECT salesman_id
+    FROM SALESMAN
+    WHERE city = 'New York'
+);
 ```
 
 **Output:**
 
-![Output7](output.png)
+<img width="1250" height="543" alt="image" src="https://github.com/user-attachments/assets/b07a57cb-bb54-4f3a-921c-c21aa395f2b6" />
 
 **Question 8**
 ---
--- Paste Question 8 here
+Write a SQL query that retrieve all the columns from the table "Grades", where the grade is equal to the maximum grade achieved in each subject.
+
+Sample table: GRADES (attributes: student_id, student_name, subject, grade)
 
 ```sql
--- Paste your SQL code below for Question 8
+SELECT *
+FROM GRADES g1
+WHERE grade = (
+    SELECT MAX(grade)
+    FROM GRADES g2
+    WHERE g2.subject = g1.subject
+);
 ```
 
 **Output:**
 
-![Output8](output.png)
+<img width="1255" height="511" alt="image" src="https://github.com/user-attachments/assets/2fa1a780-1173-4783-a346-f442ff23ff38" />
 
 **Question 9**
 ---
--- Paste Question 9 here
+Write a SQL query to retrieve all columns from the CUSTOMERS table for customers whose Address as Delhi and age below 30
+
+Sample table: CUSTOMERS
+
+ID          NAME        AGE         ADDRESS     SALARY
+----------  ----------  ----------  ----------  ----------
+
+1          Ramesh        32              Ahmedabad     2000
+2          Khilan        25              Delhi         1500
+3          Kaushik       23              Kota          2000
+4          Chaitali      25              Mumbai        6500
+5          Hardik        27              Bhopal        8500
+6          Komal         22              Hyderabad     4500
+7          Muffy         24              Indore        10000
 
 ```sql
--- Paste your SQL code below for Question 9
+SELECT *
+FROM CUSTOMERS
+WHERE ADDRESS = 'Delhi' AND AGE < 30
+ORDER BY ID;
 ```
 
 **Output:**
 
-![Output9](output.png)
+<img width="1250" height="415" alt="image" src="https://github.com/user-attachments/assets/9fb0ced9-935e-4ffb-9ce3-429b0acefc5e" />
 
 **Question 10**
 ---
--- Paste Question 10 here
+From the following tables write a SQL query to count the number of customers with grades above the average in New York City. Return grade and count.
+
+customer table
+
+name         type
+-----------  ----------
+customer_id  int
+cust_name    text
+city         text
+grade        int
+salesman_id  int
 
 ```sql
--- Paste your SQL code below for Question 10
+SELECT grade, COUNT(*)
+FROM customer
+GROUP BY grade
+HAVING grade > (
+    SELECT AVG(grade)
+    FROM customer
+    WHERE city = 'New York'
+);
 ```
 
 **Output:**
 
-![Output10](output.png)
+<img width="570" height="395" alt="image" src="https://github.com/user-attachments/assets/f900018e-3296-42be-9c55-46490f43e4e9" />
 
 
 ## RESULT
