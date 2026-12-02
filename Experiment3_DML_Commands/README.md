@@ -289,7 +289,7 @@ WHERE hiredate > '2020-01-01';
 <img width="1227" height="430" alt="image" src="https://github.com/user-attachments/assets/46b02a1f-655f-4265-ab39-024d43c4d9ac" />
 
 ## Screenshot of Module 2 SEB Completion Grades
-
+<img width="1032" height="75" alt="image" src="https://github.com/user-attachments/assets/a1b659c0-fbe7-4069-b99f-0799ce3802c3" />
 
 ## RESULT
 Thus, the SQL queries to implement DML commands have been executed successfully.
