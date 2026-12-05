@@ -311,9 +311,10 @@ HAVING grade > (
 ```
 
 **Output:**
-
 <img width="570" height="395" alt="image" src="https://github.com/user-attachments/assets/f900018e-3296-42be-9c55-46490f43e4e9" />
 
+## Screenshot of Module 4 SEB Completion Grades
+<img width="1038" height="70" alt="image" src="https://github.com/user-attachments/assets/9aaf2857-3562-4e13-8877-16ef08d17a91" />
 
 ## RESULT
 Thus, the SQL queries to implement subqueries and views have been executed successfully.
