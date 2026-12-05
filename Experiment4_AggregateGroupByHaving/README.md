@@ -245,6 +245,8 @@ HAVING AVG(income)>500000;
 
 <img width="582" height="495" alt="image" src="https://github.com/user-attachments/assets/6e57115c-cc9f-4746-8d0c-5ca60445a295" />
 
+## Screenshot of Module 3 SEB Completion Grades
+<img width="1581" height="150" alt="image" src="https://github.com/user-attachments/assets/b4335fad-a7d3-41b6-87b4-1b30215a7feb" />
 
 ## RESULT
 Thus, the SQL queries to implement aggregate functions, GROUP BY, and HAVING clause have been executed successfully.
