@@ -409,8 +409,10 @@ INNER JOIN salesman USING (salesman_id);
 ```
 
 **Output:**
-
 <img width="1263" height="806" alt="image" src="https://github.com/user-attachments/assets/c01ab9fa-d8e5-4c78-ae33-437e57853f23" />
+
+## Screenshot of Module 5 SEB Completion Grades
+<img width="981" height="77" alt="image" src="https://github.com/user-attachments/assets/a482d756-f7ad-42fa-a3f1-7eb44df56171" />
 
 ## RESULT
 Thus, the SQL queries to implement different types of joins have been executed successfully.
